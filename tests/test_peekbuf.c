@@ -5,7 +5,8 @@ int main(void) {
     pk_t s;
     pk_init(&s, b, 3);
     unsigned char c = 0;
-    printf("peek 2: %d c=%c\n", pk_peek(&s, 2, &c), c);
+    int rc = pk_peek(&s, 2, &c);
+    printf("peek 2: %d c=%c (expect 1 c=z)\n", rc, c);
     int ok = pk_peek(&s, 10, &c);
     printf("peek 10: %d (expect 0)\n", ok);
     if (ok != 0) { printf("peekbuf: FAIL 越过末尾还返回成功\n"); return 1; }

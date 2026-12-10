@@ -1,0 +1,119 @@
+===== test_backtrack =====
+backtrack: after back pos=4 (expect 4)
+exit=0
+===== test_boundary =====
+boundary at 0: 1 (expect 1)
+boundary at 2: 1 (expect 1)
+exit=0
+===== test_buffer =====
+buffer: appended 64 into cap 64 (expect 64)
+buffer: taken 64
+exit=0
+===== test_chunked =====
+chunked: got=1 len=10 (expect 10, A is hex 10)
+exit=0
+===== test_consume =====
+consume 4: got=4 pos=4
+consume 20 when 6 left: got=6 pos=10 (expect got=6)
+exit=0
+===== test_crossblock =====
+crossblock: [hello world] len=11 (expect 11)
+exit=0
+===== test_fixedhdr =====
+fixedhdr: parse 3 bytes -> 0
+fixedhdr: type=0 len=0
+exit=0
+===== test_framesplit =====
+frame1: off=0 len=4 (expect off=0 len=4)
+frame2: off=-1 len=0 (only 1 byte left, expect off=-1)
+exit=0
+===== test_halftag =====
+halftag: [ac] len=2 (expect [ac] 2)
+exit=0
+===== test_lexer =====
+lexer: off=0 len=1 token=a
+lexer: off=2 len=1 token=+
+lexer: off=4 len=1 token=b
+lexer: off=5 len=1 token=*
+lexer: off=6 len=1 token=c
+lexer: off=8 len=1 token=d
+lexer: tokens 6 (expect 6: a + b * c d)
+exit=0
+===== test_linefeed =====
+linefeed: acceptance for the 5600-byte / seven-count report batch
+linefeed: prompt seven counts = 199 199 200 199 200 199 198 (sum 1394)
+linefeed: streamed page counts = 199 199 200 199 200 199 198 exact PASS
+linefeed: naive newline-only pages = 199 199 200 199 200 199 197 total=1393 (correct 1394); seventh page short by one: reproduced PASS
+linefeed: [1/5] chunked-vs-whole bs=   1 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=   2 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=   3 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=   4 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=   5 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=   7 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=   8 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=  16 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=  32 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=  64 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs= 100 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs= 199 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs= 200 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs= 256 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs= 800 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=1000 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=4096 lines=1394 pairwise=equal PASS
+linefeed: [1/5] chunked-vs-whole bs=5600 lines=1394 pairwise=equal PASS
+linefeed: [1/5] sweep bs=1..5600 checked 5600 cuts, every cut yields 1394 lines PASS
+linefeed: [1/5] chunked line sequence equals whole feed at every cut PASS
+linefeed: trailing demo line 0 off=0 len=2 [aa]
+linefeed: trailing demo line 1 off=3 len=2 [bb]
+linefeed: trailing demo line 2 off=6 len=2 [cc]
+linefeed: [2/5] trailing no-newline final line of 5600B fixture =[ipwd] len=4 counted by whole+stream PASS
+linefeed: [2/5] trailing case [a] bytes=1 lines=1 PASS
+linefeed: [2/5] trailing case [x
+y] bytes=3 lines=2 PASS
+linefeed: [2/5] trailing case [last-line] bytes=9 lines=1 PASS
+linefeed: [2/5] trailing line without newline is counted PASS
+linefeed: [3/5] empty input: lf_next=-1 whole=0 stream=0 PASS
+linefeed: [4/5] lone newline: whole=1 stream-bs1=1 (one empty line) PASS
+linefeed: [4/5] two newlines -> 2 empty lines PASS
+linefeed: [5/5] 5600-byte report: seven counts exact, whole=1394 reference=1394 error=0 line PASS
+linefeed: OK -- all five criteria hold (chunked sequence identical to whole at every cut; trailing no-newline line counted; empty=0; lone newline=1; 5600B seven counts 199/199/200/199/200/199/198 exact, total=1394 error=0)
+exit=0
+===== test_nested =====
+nested: (] depth=-1 max=0 (expect fail)
+nested: ((( depth=3 max=1
+exit=0
+===== test_peekbuf =====
+peek 2: 1 c=z (expect 1 c=z)
+peek 10: 0 (expect 0)
+exit=0
+===== test_reset =====
+reset: in_escape=0 count=0 (expect 0 0)
+exit=0
+===== test_resync =====
+resync: first magic at 3 (expect 3)
+exit=0
+===== test_statemachine =====
+statemachine: byte 01 -> state 1 count 0
+statemachine: byte 61 -> state 1 count 1
+statemachine: byte 02 -> state 3 count 1
+statemachine: byte 62 -> state 3 count 1
+statemachine: byte 02 -> state 3 count 1
+statemachine: final state 3 (expect 3 END)
+exit=0
+===== test_tailpacket =====
+tailpacket: got=1 len=2 partial=1 (expect partial=1)
+exit=0
+===== test_unescape =====
+unescape: n=3 out=[a
+b]
+exit=0
+===== test_utf8dec =====
+utf8dec: U+0041
+utf8dec: U+4E2D
+utf8dec: second cp U+4E2D (expect U+4E2D)
+exit=0
+===== test_varhdr =====
+varhdr: ok=0 value=0 used=0
+exit=0
+FINAL_SUITE pass=20 fail=0
