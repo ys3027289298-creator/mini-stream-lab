@@ -6,7 +6,7 @@ static size_t hexv(const char *p, size_t n) {
         v <<= 4;
         if (c >= '0' && c <= '9') v |= (size_t)(c - '0');
         else if (c >= 'a' && c <= 'f') v |= (size_t)(c - 'a' + 10);
-        /* 大写十六进制没处理，落到零 */
+        else if (c >= 'A' && c <= 'F') v |= (size_t)(c - 'A' + 10);
     }
     return v;
 }
