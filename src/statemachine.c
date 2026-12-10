@@ -1,14 +1,31 @@
 #include "statemachine.h"
+
+#define SM_START_MARK 0x01u  /* 帧开始 */
+#define SM_END_MARK   0x02u  /* 帧结束 */
+#define SM_ESC_MARK   0x1Bu  /* 转义引导字节 */
+
 void sm_init(sm_t *s) { s->st = SM_IDLE; s->count = 0; }
 int sm_feed(sm_t *s, unsigned char c) {
     switch (s->st) {
-    case SM_IDLE: if (c == '\x01') s->st = SM_IN; break;
-    case SM_IN:
-        /* 进了 SM_IN 之后没有出口，转义字节也不跳 */
-        s->count++;
+    case SM_IDLE:
+        if (c == SM_START_MARK) s->st = SM_IN;
         break;
-    case SM_ESC: s->st = SM_IN; break;
-    default: break;
+    case SM_IN:
+        if (c == SM_END_MARK) {
+            s->st = SM_END;          /* 收到结束标记，状态机走到 END */
+        } else if (c == SM_ESC_MARK) {
+            s->st = SM_ESC;          /* 转义引导，下一字节按字面量处理 */
+        } else {
+            s->count++;
+        }
+        break;
+    case SM_ESC:
+        s->count++;                  /* 被转义的字节是正文，计数 */
+        s->st = SM_IN;
+        break;
+    case SM_END:
+    default:
+        break;
     }
     return (int)s->st;
 }

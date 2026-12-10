@@ -4,11 +4,17 @@ int tp_next(tp_t *s, const unsigned char **pay, size_t *paylen, int *partial) {
     if (s->pos + 2 > s->len) { s->done = 1; return 0; }
     unsigned h = s->buf[s->pos] | ((unsigned)s->buf[s->pos+1] << 8);
     s->pos += 2;
-    /* 尾包只剩一半时当完整包交出去，partial 一直是零 */
+    size_t remain = s->len - s->pos;
     *pay = s->buf + s->pos;
-    *paylen = h;
-    *partial = 0;
-    if (h > s->len - s->pos) { *paylen = s->len - s->pos; }
-    s->pos += h;
+    if ((size_t)h > remain) {
+        /* 尾包负载被截断：只交出实际剩余字节，并明确标成不完整。 */
+        *partial = 1;
+        *paylen = remain;
+        s->pos = s->len;
+    } else {
+        *partial = 0;
+        *paylen = (size_t)h;
+        s->pos += h;
+    }
     return 1;
 }

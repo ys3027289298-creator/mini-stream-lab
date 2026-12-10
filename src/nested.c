@@ -1,15 +1,27 @@
 #include "nested.h"
+
 int nested_depth(const char *s, size_t n, int *maxd) {
+    /* 用栈按类型配对：三种括号各认各的，错配或多余闭包返回 -1。 */
+    char stack[64];
+    size_t sp = 0;
     int d = 0, m = 0;
     for (size_t i = 0; i < n; i++) {
-        if (s[i] == '(' || s[i] == '[' || s[i] == '{') {
-            /* 三种括号混着数，不区分类型，错配也不报 */
+        char c = s[i];
+        if (c == '(' || c == '[' || c == '{') {
+            if (sp >= sizeof stack) { *maxd = m; return -1; }
+            stack[sp++] = c;
             d++;
             if (d > m) m = d;
-        } else if (s[i] == ')' || s[i] == ']' || s[i] == '}') {
+        } else if (c == ')' || c == ']' || c == '}') {
+            char want = (c == ')') ? '(' : (c == ']') ? '[' : '{';
+            if (sp == 0 || stack[sp - 1] != want) {
+                *maxd = m;
+                return -1;  /* 错配：例如 "(]" */
+            }
+            sp--;
             d--;
         }
     }
     *maxd = m;
-    return d;
+    return d;  /* 全部正确闭合时为 0；有未闭合开括号时为剩余深度 */
 }
